@@ -1,0 +1,21 @@
+# Android / Gradle
+android/local.properties
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+*.iml
+.idea/
+.DS_Store
+*.jks
+*.keystore
+
+# Cloudflare Worker / Node
+worker/node_modules/
+worker/.wrangler/
+worker/dist/
+worker/wrangler.toml
+worker/.dev.vars
+.env
+.env.*
+!.env.example

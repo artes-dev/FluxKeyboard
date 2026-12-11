@@ -1,0 +1,5 @@
+# Copy this file to android/local.properties and set your local values.
+sdk.dir=/path/to/Android/Sdk
+
+# Optional: default Cloudflare Worker sync URL baked into BuildConfig.DEFAULT_WORKER_URL
+# flux.sync.workerUrl=https://flux-keyboard-sync.<your-subdomain>.workers.dev
