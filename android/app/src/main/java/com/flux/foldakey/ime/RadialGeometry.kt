@@ -154,9 +154,9 @@ object RadialGeometry {
         val topReach = effOuterR * max(0f, -min(sin(Math.toRadians(startDeg.toDouble())).toFloat(), sin(Math.toRadians(endDeg.toDouble())).toFloat()))
             .coerceAtLeast(if (startDeg < -90f && endDeg > -90f) 1f else 0.75f)
         val bottomArcReach = effOuterR * max(0f, max(sin(Math.toRadians(startDeg.toDouble())).toFloat(), sin(Math.toRadians(endDeg.toDouble())).toFloat()))
-        val clusterKeyH = (38f * dp * radialClamp).coerceIn(26f * density, 48f * density)
-        val handleH = (26f * density * radialClamp).coerceIn(18f * density, 30f * density)
-        val belowPivotExtent = max(bottomArcReach, effInnerR * 0.34f) + 10f * density + clusterKeyH + 8f * density + handleH
+        val clusterKeyH = (34f * dp * radialClamp).coerceIn(24f * density, 42f * density)
+        val handleH = (24f * density * radialClamp).coerceIn(18f * density, 28f * density)
+        val belowPivotExtent = max(bottomArcReach, effInnerR * 0.34f) + 12f * density + clusterKeyH + 10f * density + handleH
 
         val anchorRatio = config.verticalAnchorRatio.coerceIn(0.24f, 0.88f)
         val rawPivotY = surfaceHeightPx * anchorRatio
@@ -213,9 +213,9 @@ object RadialGeometry {
                     val cx = pivotX + (rMid * cos(midRad)).toFloat() + offsetX
                     val cy = pivotY + (rMid * sin(midRad)).toFloat() + offsetY
 
-                    val arcChord = (rMid * (stepDeg * PI / 180.0)).toFloat().coerceAtLeast(24f * density)
-                    val pillW = (arcChord * 0.88f * (ov?.widthScale ?: 1f)).coerceAtLeast(24f * density)
-                    val pillH = (effThickness * 0.88f * (ov?.heightScale ?: 1f)).coerceAtLeast(24f * density)
+                    val arcChord = (rMid * (stepDeg * PI / 180.0)).toFloat().coerceAtLeast(22f * density)
+                    val pillW = (arcChord * 0.78f * (ov?.widthScale ?: 1f)).coerceAtLeast(22f * density)
+                    val pillH = (effThickness * 0.84f * (ov?.heightScale ?: 1f)).coerceAtLeast(22f * density)
 
                     val placed = PlacedRadialKey(
                         spec = spec,
@@ -273,13 +273,13 @@ object RadialGeometry {
         // Thumb action cluster placed STRICTLY BELOW every radial key and gesture hub (zero overlap!)
         var clusterBottomY = fanLowestY
         if (config.style != UnfoldedStyle.SPLIT_GRID) {
-            val clusterTopY = fanLowestY + 10f * density
-            val clusterGap = 5f * dp * radialClamp
+            val clusterTopY = fanLowestY + 12f * density
+            val clusterGap = 8f * dp * radialClamp
             val clusterSideInset = 12f * density
             val maxClusterSpan = (surfaceWidthPx * 0.44f - clusterSideInset).coerceAtLeast(130f * density)
             val count = pad.thumbCluster.size.coerceAtLeast(1)
             val clusterKeyW = min(
-                (46f * dp * radialClamp).coerceAtLeast(28f * density),
+                (40f * dp * radialClamp).coerceAtLeast(26f * density),
                 (maxClusterSpan - clusterGap * (count - 1)) / count,
             )
             val totalClusterW = count * clusterKeyW + (count - 1) * clusterGap
@@ -398,9 +398,9 @@ object RadialGeometry {
         val maxHalfWidth = ((surfaceWidthPx - centerGap) * 0.5f - sideMargin).coerceAtLeast(150f * density)
         val padWidth = (maxHalfWidth * scale).coerceAtMost(surfaceWidthPx * 0.46f)
 
-        val gapX = 5f * density
-        val gapY = 6f * density
-        val keyH = (46f * density * scale).coerceIn(34f * density, 62f * density)
+        val gapX = 8f * density
+        val gapY = 9f * density
+        val keyH = (40f * density * scale).coerceIn(30f * density, 54f * density)
 
         // Rows ordered top-to-bottom: outer ring (Q..T), home ring (A..G), inner ring (Z..B), thumb cluster
         val rows = listOf(pad.rings[2], pad.rings[1], pad.rings[0], pad.thumbCluster)

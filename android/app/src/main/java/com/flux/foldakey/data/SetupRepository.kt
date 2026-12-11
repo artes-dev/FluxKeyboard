@@ -73,21 +73,47 @@ class SetupRepository(private val appContext: Context) {
             ?: DefaultPresets.createDefaultSetups()
         var migrated = false
         val initialSetups = rawSetups.map { setup ->
-            if (setup.schemaVersion < 2) {
+            if (setup.schemaVersion < 4) {
                 migrated = true
                 val u = setup.unfoldedConfig
-                val updatedU = if (u.startAngleDeg == -64f && u.sweepAngleDeg == 106f) {
+                val f = setup.foldedConfig
+                val t = setup.typingConfig
+                val updatedU = if (setup.schemaVersion < 3) {
                     u.copy(
                         verticalAnchorRatio = if (u.verticalAnchorRatio >= 0.68f) 0.56f else u.verticalAnchorRatio,
-                        startAngleDeg = -80f,
-                        sweepAngleDeg = 88f,
-                        innerRadiusDp = 72f,
-                        ringThicknessDp = 46f,
+                        startAngleDeg = if (u.startAngleDeg == -64f) -80f else u.startAngleDeg,
+                        sweepAngleDeg = if (u.sweepAngleDeg == 106f || u.sweepAngleDeg == 88f) 90f else u.sweepAngleDeg,
+                        innerRadiusDp = if (u.innerRadiusDp >= 70f) 68f else u.innerRadiusDp,
+                        ringThicknessDp = if (u.ringThicknessDp >= 44f) 38f else u.ringThicknessDp,
+                        ringGapDp = if (u.ringGapDp <= 6f) 9f else u.ringGapDp,
+                        angularGapDeg = if (u.angularGapDeg <= 3.0f) 4.2f else u.angularGapDeg,
+                        padScale = if (u.padScale == 1.0f) 0.94f else u.padScale,
+                        fontSizeSp = if (u.fontSizeSp >= 16f) 14.5f else u.fontSizeSp,
                     )
                 } else {
                     u
                 }
-                setup.copy(schemaVersion = 2, unfoldedConfig = updatedU)
+                val updatedF = if (setup.schemaVersion < 3) {
+                    f.copy(
+                        keyHeightDp = if (f.keyHeightDp >= 48f) 44f else f.keyHeightDp,
+                        horizontalGapDp = if (f.horizontalGapDp <= 5f) 7f else f.horizontalGapDp,
+                        verticalGapDp = if (f.verticalGapDp <= 7f) 9f else f.verticalGapDp,
+                        sidePaddingDp = if (f.sidePaddingDp <= 5f) 8f else f.sidePaddingDp,
+                        fontSizeSp = if (f.fontSizeSp >= 18f) 16f else f.fontSizeSp,
+                    )
+                } else {
+                    f
+                }
+                val updatedT = t.copy(
+                    hapticDurationMs = if (t.hapticDurationMs == 14) 8 else t.hapticDurationMs,
+                    soundEnabled = true,
+                )
+                setup.copy(
+                    schemaVersion = 4,
+                    foldedConfig = updatedF,
+                    unfoldedConfig = updatedU,
+                    typingConfig = updatedT,
+                )
             } else {
                 setup
             }

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flux Key — The Foldable &amp; Tablet Android Keyboard</title>
+  <meta name="description" content="Flux Key is a hyper-customizable Android IME engineered for foldables and tablets. Radial thumb-arc pads with transparent touch pass-through, per-thumb gestures, macros, sandboxed scripts, Android Intents, and Cloudflare Workers sync." />
+  <meta name="theme-color" content="#12141A" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fluxkey.app/" />
+  <meta property="og:title" content="Flux Key — The Foldable &amp; Tablet Android Keyboard" />
+  <meta property="og:description" content="Radial thumb-arc pads when unfolded, full predictive power when folded. Macros, Flux Scripts, Android Intents, and E2E Cloudflare Workers sync." />
+  <meta property="og:image" content="https://fluxkey.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flux Key — Foldable &amp; Tablet Keyboard" />
+  <meta name="twitter:description" content="Type at the edges. Keep the whole screen. Hyper-customizable Android IME with macros, scripts, and Cloudflare sync." />
+  <meta name="twitter:image" content="https://fluxkey.app/assets/og-image.png" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav-shell">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="/assets/icon-192.png" alt="Flux Key Icon" class="brand-icon" width="38" height="38" />
+        <span class="brand-name">Flux Key</span>
+        <span class="brand-tag">ANDROID IME</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#playground">Live Demo</a>
+        <a href="#features">Ergonomics</a>
+        <a href="#customize">Customize</a>
+        <a href="#scripts">Macros &amp; Scripts</a>
+        <a href="#sync">Cloud Sync</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#get-flux" class="btn btn-primary btn-sm">Get Flux Key</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#playground">Live Demo</a>
+      <a href="#features">Ergonomics</a>
+      <a href="#customize">Customize</a>
+      <a href="#scripts">Macros &amp; Scripts</a>
+      <a href="#sync">Cloud Sync</a>
+      <a href="#get-flux" class="btn btn-primary">Get Flux Key</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>BUILT FOR FOLDABLES &amp; TABLETS</span>
+            <span class="diag-sep">/</span>
+            <span>ANDROID 11+</span>
+          </div>
+          <h1>
+            Type at the edges.<br />
+            <span class="accent-text">Keep the whole screen.</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>Flux Key</strong> splits into curved <strong>radial thumb-arc pads</strong> along the left and right edges when unfolded — leaving the center transparent and touchable. Fold it shut for a fast, full-predictive daily keyboard with customizable layouts, thumb gestures, macros, Flux Scripts, and encrypted Cloudflare Workers sync.
+          </p>
+          <div class="hero-cta">
+            <a href="#playground" class="btn btn-primary btn-lg">Try Interactive Demo</a>
+            <a href="#scripts" class="btn btn-ghost btn-lg">Explore Macros &amp; Scripts</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-stat">
+              <span class="stat-val">2-Posture</span>
+              <span class="stat-lbl">Auto Fold / Unfold</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-stat">
+              <span class="stat-val">0px Blocked</span>
+              <span class="stat-lbl">Center Pass-Through</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-stat">
+              <span class="stat-val">E2E Sync</span>
+              <span class="stat-lbl">Cloudflare D1 + KV</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-badge-card">
+          <div class="hero-icon-stage">
+            <div class="icon-glow" aria-hidden="true"></div>
+            <img src="/assets/icon-512.png" alt="Flux Key Split Keyboard Icon" class="hero-app-icon" width="240" height="240" />
+            <div class="split-callout split-callout-left">
+              <span class="callout-dot"></span>
+              <span>Left Thumb Arc + Gesture Hub</span>
+            </div>
+            <div class="split-callout split-callout-right">
+              <span class="callout-dot"></span>
+              <span>Right Thumb Arc + Macros</span>
+            </div>
+          </div>
+          <div class="hardware-strip">
+            <span>Pixel Pro Fold</span>
+            <span>Galaxy Z Fold</span>
+            <span>OnePlus Open</span>
+            <span>Android Tablets</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Dual-Posture Live Playground -->
+    <section id="playground" class="section playground-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">INTERACTIVE SIMULATOR</span>
+          <h2>Unfold it. Tap the keys. Fire thumb scripts.</h2>
+          <p>Switch between unfolded radial pads and the folded cover keyboard, slide the thumb height, change themes, or trigger live gesture hubs right here in your browser.</p>
+        </div>
+
+        <div class="sim-controls">
+          <div class="seg-control" role="tablist" aria-label="Device Posture">
+            <button class="seg-btn active" data-posture="unfolded" role="tab" aria-selected="true">Unfolded Radial</button>
+            <button class="seg-btn" data-posture="folded" role="tab" aria-selected="false">Folded Cover</button>
+          </div>
+
+          <div class="sim-slider-wrap" id="heightSliderWrap">
+            <label for="thumbHeightSlider">Thumb Height <strong id="thumbHeightVal">56%</strong></label>
+            <input type="range" id="thumbHeightSlider" min="32" max="76" value="56" />
+          </div>
+
+          <div class="theme-pills" role="group" aria-label="Simulator Theme">
+            <button class="swatch-btn active" data-sim-theme="acid" title="Flux Acid Lime">
+              <span class="swatch-dot" style="background:#D7F762"></span><span>Acid</span>
+            </button>
+            <button class="swatch-btn" data-sim-theme="obsidian" title="Flux Obsidian Cyan">
+              <span class="swatch-dot" style="background:#38BDF8"></span><span>Obsidian</span>
+            </button>
+            <button class="swatch-btn" data-sim-theme="oled" title="OLED Pitch Purple">
+              <span class="swatch-dot" style="background:#A78BFA"></span><span>OLED</span>
+            </button>
+            <button class="swatch-btn" data-sim-theme="amber" title="Amber Terminal">
+              <span class="swatch-dot" style="background:#F59E0B"></span><span>Amber</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="device-stage" data-posture="unfolded" data-theme="acid" id="deviceStage">
+          <div class="device-frame" id="deviceFrame">
+            <div class="device-statusbar">
+              <span>19:45</span>
+              <span class="hinge-indicator" id="hingeLabel">UNFOLDED · RADIAL ARC</span>
+              <span>5G · 92%</span>
+            </div>
+
+            <div class="device-viewport">
+              <!-- Underlying app content (proves transparent center pass-through!) -->
+              <div class="mock-app">
+                <div class="mock-app-header">
+                  <span class="mock-doc-title">Notes / Foldables.md</span>
+                  <button class="pass-btn" id="passThroughBtn" type="button">Tap Center (Pass-Through: <span id="passCount">0</span>)</button>
+                </div>
+                <div class="mock-editor" id="mockEditor" aria-live="polite"></div>
+                <div class="mock-app-hint" id="mockHint">
+                  Tap any radial key to type · Tap <code>123</code> or <code>=\&lt;</code> for 2 symbol layers · Tap <code>✦L</code> / <code>R✦</code> hubs to run Flux Scripts.
+                </div>
+              </div>
+
+              <!-- Live Gesture HUD Banner -->
+              <div class="gesture-hud" id="gestureHud" hidden></div>
+
+              <!-- Unfolded Radial Thumb-Arc Overlay -->
+              <div class="radial-overlay" id="radialOverlay">
+                <svg class="radial-svg" id="radialSvg" viewBox="0 0 880 540" preserveAspectRatio="xMidYMid meet" aria-label="Interactive Radial Thumb-Arc Keyboard"></svg>
+                <div class="floating-pill" id="floatingPill">
+                  <button type="button" class="pill-sug active" data-word="Flux">Flux</button>
+                  <button type="button" class="pill-sug" data-word="foldable">foldable</button>
+                  <button type="button" class="pill-sug" data-word="keyboard">keyboard</button>
+                  <span class="pill-sep"></span>
+                  <button type="button" class="pill-tool" id="pillPostureToggle" title="Switch Folded/Unfolded">◫</button>
+                  <button type="button" class="pill-tool" id="pillClearDoc" title="Reset Demo Text">↺</button>
+                </div>
+              </div>
+
+              <!-- Folded Full-Width Keyboard -->
+              <div class="folded-ime" id="foldedIme" hidden>
+                <div class="folded-sugbar">
+                  <button type="button" class="folded-sug active" data-word="Flux">Flux</button>
+                  <button type="button" class="folded-sug" data-word="Key">Key</button>
+                  <button type="button" class="folded-sug" data-word="Foldable">Foldable</button>
+                  <button type="button" class="folded-tool" id="foldedToUnfolded" title="Unfold">◫</button>
+                </div>
+                <div class="folded-keys" id="foldedKeys"></div>
+              </div>
+            </div>
+
+            <div class="device-homebar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Bento Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">DUAL-POSTURE ERGONOMICS</span>
+          <h2>One keyboard. Two radically optimized worlds.</h2>
+          <p>Traditional Android keyboards stretch across an 8-inch unfolded display and force painful thumb reaches. Flux Key adapts automatically to your hinge and screen width.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="card-tag">UNFOLDED ARCHITECTURE</div>
+            <h3>Radial Thumb-Arc Pads</h3>
+            <p>Keys curve along concentric arcs centered on each thumb's natural palm pivot. Minimal travel, crisp left-to-right reading order across both halves, zero overlap between letter arcs and thumb clusters, and two full symbol layers (<code>123</code> &amp; <code>=\&lt;</code>).</p>
+            <div class="spec-chips">
+              <span>Radial Arc</span>
+              <span>Radial Pills</span>
+              <span>Split Grid</span>
+              <span>⇕ Live Height Handles</span>
+              <span>Globe IME Switcher</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-tag">ANDROID INSETS ENGINE</div>
+            <h3>True Touch Pass-Through</h3>
+            <p>Powered by Android's <code>TOUCHABLE_INSETS_REGION</code>, the entire center canvas between the left and right pads stays completely transparent and interactive — scroll feeds, select code lines, or pan canvases without dismissing your keyboard.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-tag">FOLDED DAILY DRIVER</div>
+            <h3>Full Local Predictive Typing</h3>
+            <p>Fold your device shut and Flux Key becomes an effortless single-screen keyboard with a frequency-ranked local dictionary, QWERTY-proximity Damerau-Levenshtein autocorrect (instant Backspace undo), bigram next-word prediction, spacebar cursor trackpad, swipe-backspace, emoji, and clipboard history.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="card-tag">TACTILE FEEL</div>
+            <h3>8ms Crisp Haptics &amp; Instant Feedback</h3>
+            <p>Tuned out of the box with sharp 8ms tactile pulses, key click audio, edge-to-edge Android navigation bar clearance, and system edge-back gesture exclusion so outer thumb keys never accidentally trigger Back.</p>
+            <div class="metric-row">
+              <div><strong>8ms</strong><span>Default haptic pulse</span></div>
+              <div><strong>&lt;3ms</strong><span>Local trie suggestion lookup</span></div>
+              <div><strong>100%</strong><span>On-device typing privacy</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hyper-Customization Interactive Section -->
+    <section id="customize" class="section section-alt">
+      <div class="container">
+        <div class="custom-grid">
+          <div class="custom-copy">
+            <span class="section-kicker">PERSONAL SETUPS</span>
+            <h2>Every key, gap, radius, and color — yours to save.</h2>
+            <p>Dial in exact key heights, inter-key gaps, arc radii, fan sweep angles, corner radius, border stroke, opacity, and 11 individual theme tokens. Tap any single key in Visual Layout Studio to nudge its X/Y placement, resize it, recolor it, or assign a custom macro or script.</p>
+            <ul class="feature-list">
+              <li>Save unlimited named <strong>Personal Setups</strong> (e.g., <em>Daily Driver</em>, <em>OLED Coder</em>, <em>Tablet Wide Split</em>) and toggle them with one switch.</li>
+              <li>Separate geometry configs for Folded and Unfolded postures inside every setup.</li>
+              <li>Full JSON export &amp; import to share or version-control your layouts.</li>
+            </ul>
+          </div>
+
+          <div class="custom-playground">
+            <div class="custom-preview-box">
+              <div class="mini-cluster" id="customMiniCluster">
+                <div class="mini-key">Q<span>1</span></div>
+                <div class="mini-key">W<span>2</span></div>
+                <div class="mini-key">E<span>3</span></div>
+                <div class="mini-key">R<span>4</span></div>
+                <div class="mini-key mini-accent">✦L</div>
+                <div class="mini-key">A<span>@</span></div>
+                <div class="mini-key">S<span>#</span></div>
+                <div class="mini-key">D<span>$</span></div>
+                <div class="mini-key">F<span>_</span></div>
+                <div class="mini-key mini-mod">⇧</div>
+              </div>
+            </div>
+            <div class="custom-sliders">
+              <div class="slider-row">
+                <label for="custSize">Key Scale <span id="custSizeVal">100%</span></label>
+                <input type="range" id="custSize" min="78" max="118" value="94" />
+              </div>
+              <div class="slider-row">
+                <label for="custGap">Key Spacing <span id="custGapVal">9px</span></label>
+                <input type="range" id="custGap" min="2" max="16" value="9" />
+              </div>
+              <div class="slider-row">
+                <label for="custRadius">Corner Radius <span id="custRadiusVal">11px</span></label>
+                <input type="range" id="custRadius" min="2" max="24" value="11" />
+              </div>
+              <div class="palette-row">
+                <span>Accent Color</span>
+                <div class="palette-dots">
+                  <button type="button" class="pdot active" data-accent="#D7F762" style="background:#D7F762" aria-label="Acid Lime"></button>
+                  <button type="button" class="pdot" data-accent="#38BDF8" style="background:#38BDF8" aria-label="Cyan"></button>
+                  <button type="button" class="pdot" data-accent="#A78BFA" style="background:#A78BFA" aria-label="Violet"></button>
+                  <button type="button" class="pdot" data-accent="#F43F5E" style="background:#F43F5E" aria-label="Neon Rose"></button>
+                  <button type="button" class="pdot" data-accent="#F59E0B" style="background:#F59E0B" aria-label="Amber"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thumb Gestures, Macros & Live Flux Script Sandbox -->
+    <section id="scripts" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">THUMB AUTOMATION ENGINE</span>
+          <h2>Each thumb is a programmable command deck.</h2>
+          <p>Swipe from either Gesture Hub — or perform simultaneous two-thumb chords — to fire multi-step macros, run sandboxed Flux Scripts, hit HTTP webhooks, or launch Android Intents.</p>
+        </div>
+
+        <div class="script-lab">
+          <div class="script-tabs" role="tablist" aria-label="Script Presets">
+            <button class="script-tab active" data-script="wrap">Wrap Code Block</button>
+            <button class="script-tab" data-script="cleanUrl">Clean URL Paste</button>
+            <button class="script-tab" data-script="timestamp">ISO Timestamp</button>
+            <button class="script-tab" data-script="case">Cycle Selection Case</button>
+            <button class="script-tab" data-script="intent">Android Search Intent</button>
+          </div>
+
+          <div class="script-lab-grid">
+            <div class="code-pane">
+              <div class="pane-bar">
+                <span class="binding-badge" id="scriptBindingBadge">RIGHT THUMB · SWIPE LEFT</span>
+                <span class="pane-lang">Flux Script</span>
+              </div>
+              <pre class="code-view"><code id="scriptCodeView"></code></pre>
+              <div class="api-footer">
+                Built-in API: <code>insert()</code> <code>replaceSelection()</code> <code>getClipboard()</code> <code>regexReplace()</code> <code>combo()</code> <code>httpPost()</code> <code>launchApp()</code> <code>sendIntent()</code>
+              </div>
+            </div>
+
+            <div class="sandbox-pane">
+              <div class="pane-bar">
+                <span>Live Script Sandbox</span>
+                <button type="button" class="btn btn-primary btn-xs" id="runScriptBtn">▶ Run Script</button>
+              </div>
+              <div class="sandbox-body">
+                <div class="io-block">
+                  <label for="sandboxInput">Simulated Selection / Clipboard Input</label>
+                  <textarea id="sandboxInput" rows="3"></textarea>
+                </div>
+                <div class="io-block">
+                  <span class="io-label">Resulting Editor Output</span>
+                  <div class="sandbox-out" id="sandboxOutput">Click "Run Script" to execute inside the sandbox.</div>
+                </div>
+                <div class="sandbox-meta" id="sandboxMeta">Step limit sandbox · 5,000 op safety budget · zero main-thread blocking</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gesture-tri-grid">
+          <div class="gesture-card">
+            <span class="g-hand">LEFT THUMB ✦L</span>
+            <h4>8-Way Flicks &amp; Arcs</h4>
+            <p>Swipe Up for Undo, Right for Copy, Left for Select All, Down for Clipboard History, or trace circular clockwise arcs for custom scripts.</p>
+          </div>
+          <div class="gesture-card">
+            <span class="g-hand">RIGHT THUMB R✦</span>
+            <h4>Macros &amp; Intents</h4>
+            <p>Paste cleaned URLs, wrap selected text in Markdown fences, insert fenced code blocks with cursor placement, or launch apps via Android Intents.</p>
+          </div>
+          <div class="gesture-card">
+            <span class="g-hand">TWO-THUMB CHORDS</span>
+            <h4>Simultaneous Combos</h4>
+            <p>Swipe both thumbs inward within 280ms to toggle Folded/Unfolded posture on the fly, or swipe both thumbs down to dismiss instantly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloudflare Workers Sync Section -->
+    <section id="sync" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CLOUDFLARE WORKERS SYNC</span>
+          <h2>Own your sync server. Zero accounts required.</h2>
+          <p>Flux Key syncs every Personal Setup, custom script, macro, and personal dictionary across your foldable and tablet using a lightweight Cloudflare Worker backed by D1 and KV.</p>
+        </div>
+
+        <div class="sync-pipeline">
+          <div class="pipe-node">
+            <span class="pipe-step">01</span>
+            <h4>Personal Sync Key</h4>
+            <p>Generate one passphrase. PBKDF2 derives an isolated Workspace ID &amp; auth token — no emails or OAuth logins.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <div class="pipe-node">
+            <span class="pipe-step">02</span>
+            <h4>AES-256-GCM E2E</h4>
+            <p>Optional client-side encryption turns setups and scripts into opaque ciphertext before leaving your phone.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <div class="pipe-node">
+            <span class="pipe-step">03</span>
+            <h4>Cloudflare D1 + KV</h4>
+            <p>KV serves edge-cached active bundles; D1 tracks devices, 25-revision rollback history, and 409 Smart Merge conflicts.</p>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <div class="pane-bar">
+            <span>Deploy your own Cloudflare Sync Worker in 60 seconds</span>
+            <button type="button" class="copy-btn" id="copyDeployBtn">Copy commands</button>
+          </div>
+          <pre class="code-view"><code id="deployCmds">cd worker &amp;&amp; npm install
+npx wrangler d1 create flux-sync-db
+npx wrangler kv namespace create FLUX_KV
+npm run d1:migrate:remote &amp;&amp; npm run deploy</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download / CTA Section -->
+    <section id="get-flux" class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <img src="/assets/icon-192.png" alt="Flux Key" class="cta-icon" width="76" height="76" />
+          <h2>Ready to transform how your foldable types?</h2>
+          <p>Designed for Android 11+ foldables and tablets. Full local typing privacy, extreme customization, and self-hostable Cloudflare sync.</p>
+          <div class="cta-actions">
+            <a href="#playground" class="btn btn-primary btn-lg">Test the Live Simulator</a>
+            <a href="#sync" class="btn btn-ghost btn-lg">Self-Host Sync Guide</a>
+          </div>
+          <div class="cta-footnote">
+            Package: <code>com.flux.foldakey</code> · Sync API: Cloudflare Workers (D1 + KV) · Domain: <strong>fluxkey.app</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/icon-192.png" alt="Flux Key" width="28" height="28" class="footer-icon" />
+        <span><strong>Flux Key</strong> · Built for foldables, tablets, and power typists.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#playground">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#customize">Customize</a>
+        <a href="#scripts">Scripts</a>
+        <a href="#sync">Cloudflare Sync</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

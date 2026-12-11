@@ -1,0 +1,11 @@
+name = "fluxkey"
+compatibility_date = "2025-04-01"
+workers_dev = true
+
+routes = [
+  { pattern = "fluxkey.app", custom_domain = true },
+  { pattern = "www.fluxkey.app", custom_domain = true },
+]
+
+[assets]
+directory = "./public"

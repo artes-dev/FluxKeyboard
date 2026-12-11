@@ -10,12 +10,13 @@ android/app/build/
 *.jks
 *.keystore
 
-# Cloudflare Worker / Node
+# Cloudflare Worker / Site / Node
 worker/node_modules/
 worker/.wrangler/
 worker/dist/
 worker/wrangler.toml
 worker/.dev.vars
+site/.wrangler/
 .env
 .env.*
 !.env.example
